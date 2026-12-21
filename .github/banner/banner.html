@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- Source for .github/banner.png. Render at 1280x440, device scale 2 (see render.sh). -->
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500;800&display=block" rel="stylesheet" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  .card {
+    position: relative; width: 1280px; height: 440px; overflow: hidden;
+    background: #0b0b0b; border-radius: 22px; color: #f4f4f4;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(#ffffff1c 1px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  .text { position: absolute; left: 84px; top: 74px; }
+  .mark {
+    font-family: "JetBrains Mono", monospace; font-weight: 800;
+    font-size: 132px; line-height: 1; letter-spacing: -6px; margin: 0;
+  }
+  .tag {
+    font-family: "Inter Tight", sans-serif; font-weight: 400;
+    font-size: 33px; line-height: 1.2; margin: 26px 0 0; color: #e8e8e8; max-width: 640px;
+  }
+  .pipe {
+    font-family: "JetBrains Mono", monospace; font-size: 17px; margin-top: 44px;
+    color: #9a9a9a; white-space: pre;
+  }
+  .pipe b { color: #f4f4f4; font-weight: 500; }
+  .pipe i { font-style: normal; color: #5c5c5c; }
+  svg { position: absolute; right: 0; top: 0; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="grid"></div>
+  <svg id="art" width="1280" height="440" viewBox="0 0 1280 440"></svg>
+  <div class="text">
+    <h1 class="mark">shards</h1>
+    <p class="tag">Small, fast Rust tools for agents.<br />One job each, built to pipe.</p>
+    <div class="pipe"><i>$</i> cat events.jsonl <i>|</i> <b>jpick</b> -r level <i>|</i> sort <i>|</i> uniq -c</div>
+  </div>
+</div>
+<script>
+  // A pane broken from one point, every piece pushed outward. Seeded so it renders the same every time.
+  let seed = 11;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const svg = document.getElementById("art");
+  const cx = 1035, cy = 214;
+  const rings = [0, 46, 108, 186, 290];
+  const spokes = 9;
+  const angles = [];
+  for (let i = 0; i < spokes; i++) angles.push((i + 0.15 + rand() * 0.7) / spokes * Math.PI * 2);
+  const jitter = {};
+  const pt = (k, i) => {
+    if (k === 0) return [cx, cy];
+    const key = k + ":" + (i % spokes);
+    jitter[key] ??= [rings[k] * (0.85 + rand() * 0.3), (rand() - 0.5) * 0.25];
+    const [r, da] = jitter[key];
+    const a = angles[i % spokes] + (i >= spokes ? Math.PI * 2 : 0) + da;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  };
+  const pieces = [];
+  for (let k = 0; k < rings.length - 1; k++) {
+    for (let i = 0; i < spokes; i++) {
+      const a = pt(k, i), b = pt(k + 1, i), c = pt(k + 1, i + 1), d = pt(k, i + 1);
+      // Split every cell into two triangles so the pieces read as sharp.
+      const tris = k === 0 ? [[a, b, c]] : rand() < 0.5 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
+      for (const t of tris) {
+        const mx = (t[0][0] + t[1][0] + t[2][0]) / 3, my = (t[0][1] + t[1][1] + t[2][1]) / 3;
+        const ang = Math.atan2(my - cy, mx - cx);
+        const push = 5 + k * k * 5 + rand() * 8;
+        pieces.push({ k, pts: t.map(([x, y]) => [x + Math.cos(ang) * push, y + Math.sin(ang) * push]), r: rand(), mx: mx + Math.cos(ang) * push });
+      }
+    }
+  }
+  for (const p of pieces) {
+    if (p.mx < 800) continue; // keep the text side clear
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+    el.setAttribute("points", p.pts.map(([x, y]) => x.toFixed(1) + "," + y.toFixed(1)).join(" "));
+    el.setAttribute("stroke-linejoin", "round");
+    const solid = p.r < [0.8, 0.55, 0.3, 0.12][p.k];
+    if (solid) {
+      el.setAttribute("fill", "#f4f4f4");
+    } else {
+      el.setAttribute("fill", "none");
+      el.setAttribute("stroke", "#f4f4f4");
+      el.setAttribute("stroke-width", "1.4");
+      el.setAttribute("stroke-opacity", [0.7, 0.5, 0.32, 0.18][p.k]);
+    }
+    svg.appendChild(el);
+  }
+</script>
+</body>
+</html>
