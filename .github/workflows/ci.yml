@@ -28,5 +28,5 @@ jobs:
       - if: matrix.os == 'ubuntu-latest'
         run: cargo fmt --all --check
       - if: matrix.os == 'ubuntu-latest'
-        run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace

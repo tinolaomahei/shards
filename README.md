@@ -42,14 +42,14 @@ Every tool follows these. If a tool breaks one, it gets fixed before it merges.
 Install one tool:
 
 ```sh
-cargo install --git https://github.com/tinolaomahei/shards jpick
+cargo install --locked --git https://github.com/tinolaomahei/shards jpick
 ```
 
 Or build them all and put `target/release` on your `PATH`:
 
 ```sh
 git clone https://github.com/tinolaomahei/shards && cd shards
-cargo build --release
+cargo build --release --locked
 ```
 
 If you're an agent, read `tools/<name>/TOOL.md` or run `<name> --help` before using a tool. Everything you need is there.
