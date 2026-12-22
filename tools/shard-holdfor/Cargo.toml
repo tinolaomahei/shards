@@ -1,0 +1,11 @@
+[package]
+name = "shard-holdfor"
+version = "0.1.0"
+description = "Wait until a URL, a port or a line in a file is ready."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+regex-lite = "0.1"
+serde_json = { version = "1", features = ["preserve_order"] }

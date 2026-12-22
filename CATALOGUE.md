@@ -1,3 +1,4 @@
+- `shard-holdfor`: waits until a URL, a port or a line in a file is ready. a condition → one JSON record
 - `shard-jpick`: keeps only the named fields from each JSON Lines record. JSON Lines → JSON Lines or lines
 - `shard-quiet`: runs a command and shows only what matters from its output. a command → one JSON record, full log on disk
 - `shard-swap`: makes exact text replacements across files, all or nothing. JSON Lines edits → changed files, one JSON Lines record each
