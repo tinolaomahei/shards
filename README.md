@@ -45,18 +45,20 @@ Install one tool:
 cargo install --locked --git https://github.com/tinolaomahei/shards jpick
 ```
 
-Or build them all and put `target/release` on your `PATH`:
+Or install them all, along with the `new-shard` skill for Claude Code:
 
 ```sh
 git clone https://github.com/tinolaomahei/shards && cd shards
-cargo build --release --locked
+bash scripts/install.sh
 ```
+
+Running `scripts/install.sh` again pulls `main` and updates everything. It also saves where the clone is in your global git config as `shards.path`, so agents in other projects can find it.
 
 If you're an agent, read `tools/<name>/TOOL.md` or run `<name> --help` before using a tool. Everything you need is there.
 
 ## Adding a tool
 
-The quickest way is the skill. Copy it into your agent's skills folder, for Claude Code that's:
+The quickest way is the skill. `scripts/install.sh` installs it for Claude Code, or you can copy it yourself:
 
 ```sh
 cp -r skills/new-shard ~/.claude/skills/
@@ -78,6 +80,7 @@ shards/
 │       └── tests/cli.rs
 ├── skills/new-shard/      the skill that adds a tool
 ├── scripts/check-tools.sh checks each tool folder is complete
+├── scripts/install.sh     installs or updates every tool and the skill
 └── Cargo.toml             workspace, release profile tuned for small fast binaries
 ```
 
