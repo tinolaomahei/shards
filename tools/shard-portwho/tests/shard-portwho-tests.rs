@@ -74,6 +74,10 @@ fn shows_who_is_listening() {
 
 #[test]
 fn shows_every_address() {
+    // Listening beyond this computer makes the firewall ask the person about it, so only CI does.
+    if std::env::var_os("GITHUB_ACTIONS").is_none() {
+        return;
+    }
     let (_listener, port) = listen("0.0.0.0");
     let found = ours(records(&run(&[&port.to_string()], b"")));
     assert_eq!(found, [mine(port, "tcp", "0.0.0.0")]);
