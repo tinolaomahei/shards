@@ -4,7 +4,7 @@ shards is a catalogue of small Rust command line tools made for AI agents. Each 
 
 - **Finding a tool:** `CATALOGUE.md` lists every tool, one line each.
 - **Using a tool:** read `tools/<name>/TOOL.md` or run `<name> --help`.
-- **Adding a tool:** follow `skills/new-shard/SKILL.md` step by step. `tools/jpick` is the template.
+- **Adding a tool:** follow `skills/new-shard/SKILL.md` step by step. `tools/shard-jpick` is the template.
 - **The rules:** the core principles in `README.md`. Every tool has to meet all of them.
 
 Before you push anything:

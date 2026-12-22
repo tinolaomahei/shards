@@ -1,5 +1,5 @@
 [package]
-name = "jpick"
+name = "shard-jpick"
 version = "0.1.0"
 description = "Keep only the named fields from each JSON Lines record."
 edition.workspace = true

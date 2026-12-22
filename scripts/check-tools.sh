@@ -13,6 +13,7 @@ for dir in tools/*/; do
     status=1
   }
 
+  [[ "$name" =~ ^shard-[a-z0-9]+(-[a-z0-9]+)*$ ]] || problem "name must be shard- and then lowercase letters, digits and dashes"
   [[ -f "$dir/Cargo.toml" ]] || problem "missing Cargo.toml"
   [[ -f "$dir/src/main.rs" ]] || problem "missing src/main.rs"
   [[ -d "$dir/tests" ]] || problem "missing tests/"

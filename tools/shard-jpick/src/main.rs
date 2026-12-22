@@ -1,4 +1,4 @@
-//! jpick: keep only the named fields from each JSON Lines record.
+//! shard-jpick: keep only the named fields from each JSON Lines record.
 //!
 //! The contract lives in TOOL.md. Keep HELP below in step with it.
 
@@ -6,11 +6,11 @@ use serde_json::{Map, Value};
 use std::io::{self, BufRead, BufWriter, Write};
 use std::process::ExitCode;
 
-const NAME: &str = "jpick";
+const NAME: &str = "shard-jpick";
 
-const HELP: &str = r#"jpick: keep only the named fields from each JSON Lines record.
+const HELP: &str = r#"shard-jpick: keep only the named fields from each JSON Lines record.
 
-usage:  jpick [-r] <path>[,<path>...]
+usage:  shard-jpick [-r] <path>[,<path>...]
 
 input:  JSON Lines on stdin, one value per line. Blank lines are skipped.
 output: JSON Lines on stdout, one object per record, keys in the order given.
@@ -23,7 +23,7 @@ paths:  a.b.c walks into objects, a.0 indexes into arrays.
 exit:   0 ok, 1 bad input (stderr has a JSON error with the line), 2 bad usage.
 
 example:
-  echo '{"id":1,"user":{"name":"ana"},"x":true}' | jpick id,user.name
+  echo '{"id":1,"user":{"name":"ana"},"x":true}' | shard-jpick id,user.name
   {"id":1,"user.name":"ana"}
 "#;
 
@@ -65,7 +65,7 @@ fn main() -> ExitCode {
     }
 
     let Some(spec) = spec else {
-        return fail(2, "usage", "missing paths, see jpick --help", None);
+        return fail(2, "usage", "missing paths, see shard-jpick --help", None);
     };
     let paths: Vec<Path> = spec
         .split(',')
@@ -74,7 +74,7 @@ fn main() -> ExitCode {
         .map(Path::parse)
         .collect();
     if paths.is_empty() {
-        return fail(2, "usage", "missing paths, see jpick --help", None);
+        return fail(2, "usage", "missing paths, see shard-jpick --help", None);
     }
     if raw && paths.len() != 1 {
         return fail(2, "usage", "-r takes exactly one path", None);
@@ -155,7 +155,7 @@ fn write_raw(out: &mut impl Write, value: Option<&Value>) -> io::Result<()> {
     out.write_all(b"\n")
 }
 
-/// The reader on the other end of the pipe went away (`jpick a | head -1`). That's fine.
+/// The reader on the other end of the pipe went away (`shard-jpick a | head -1`). That's fine.
 fn write_failed(e: io::Error) -> ExitCode {
     if e.kind() == io::ErrorKind::BrokenPipe {
         ExitCode::SUCCESS

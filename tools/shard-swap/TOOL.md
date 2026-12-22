@@ -1,4 +1,4 @@
-# swap
+# shard-swap
 
 Make exact text replacements across files.
 
@@ -50,9 +50,9 @@ JSON Lines on stdout, one record per file changed, in the order the files first 
 
 A file whose edits cancel out isn't written and gets no record.
 
-Every edit is checked before anything is written, and so is whether each file can be written to. If any check fails, no file changes. If a write then fails partway (a full disk, say), swap puts back the files it had already written and says so if it couldn't.
+Every edit is checked before anything is written, and so is whether each file can be written to. If any check fails, no file changes. If a write then fails partway (a full disk, say), shard-swap puts back the files it had already written and says so if it couldn't.
 
-swap breaks two core principles because of its job: it changes files as well as writing to stdout, and it holds the edited files in memory instead of streaming, because it can't write until every edit has been checked.
+shard-swap breaks two core principles because of its job: it changes files as well as writing to stdout, and it holds the edited files in memory instead of streaming, because it can't write until every edit has been checked.
 
 ## Arguments
 
@@ -66,8 +66,8 @@ swap breaks two core principles because of its job: it changes files as well as 
 | Code | Meaning | stderr |
 | --- | --- | --- |
 | 0 | Done. Also when the reader downstream closes early (`\| head`). | empty |
-| 1 | A bad edit or a file problem. No files changed. | `{"tool":"swap","error":"no_match","message":"...","line":2,"file":"a.txt"}` |
-| 2 | Bad usage. Nothing read. | `{"tool":"swap","error":"usage","message":"..."}` |
+| 1 | A bad edit or a file problem. No files changed. | `{"tool":"shard-swap","error":"no_match","message":"...","line":2,"file":"a.txt"}` |
+| 2 | Bad usage. Nothing read. | `{"tool":"shard-swap","error":"usage","message":"..."}` |
 
 `line` is the input line of the edit that failed, and only the first failure is reported. The errors are:
 
@@ -87,7 +87,7 @@ swap breaks two core principles because of its job: it changes files as well as 
 $ printf 'port = 80\nhost = "a"\n' > app.toml
 $ printf 'Runs on port 80.\n' > notes.md
 
-$ swap --dry-run <<'END'
+$ shard-swap --dry-run <<'END'
 {"file":"app.toml","old":"port = 80","new":"port = 8080"}
 {"file":"notes.md","old":"port 80","new":"port 8080"}
 {"file":"app.toml","old":"host = \"a\"\n","new":""}
@@ -95,17 +95,17 @@ END
 {"file":"app.toml","edits":2,"replacements":2}
 {"file":"notes.md","edits":1,"replacements":1}
 
-$ echo '{"file":"app.toml","old":"o","new":"0","count":2}' | swap
+$ echo '{"file":"app.toml","old":"o","new":"0","count":2}' | shard-swap
 {"file":"app.toml","edits":1,"replacements":2}
 
 $ cat app.toml
 p0rt = 80
 h0st = "a"
 
-$ echo '{"file":"notes.md","old":"port 81","new":"port 82"}' | swap
-{"tool":"swap","error":"no_match","message":"old text not found in notes.md","line":1,"file":"notes.md"}
+$ echo '{"file":"notes.md","old":"port 81","new":"port 82"}' | shard-swap
+{"tool":"shard-swap","error":"no_match","message":"old text not found in notes.md","line":1,"file":"notes.md"}
 ```
 
 ## Pairs with
 
-- `jpick -r file` to list just the files that changed.
+- `shard-jpick -r file` to list just the files that changed.

@@ -22,7 +22,7 @@ Every tool follows these. If a tool breaks one, it gets fixed before it merges.
 2. **stdin in, stdout out.** Tools read from stdin and write to stdout so they chain with pipes. File arguments are optional extras.
 3. **JSON Lines for structured data.** One record per line, in both directions. Plain text tools use one item per line.
 4. **stdout is only data.** No banners, no progress, no "done!". Anything else goes to stderr.
-5. **Errors are JSON too.** One object on stderr: `{"tool":"jpick","error":"invalid_json","message":"...","line":2}`.
+5. **Errors are JSON too.** One object on stderr: `{"tool":"shard-jpick","error":"invalid_json","message":"...","line":2}`.
 6. **Exit codes mean the same thing everywhere.** `0` done, `1` bad input or a runtime failure, `2` bad usage.
 7. **Never interactive.** No prompts, no colour, no pager, and the output doesn't change depending on whether it's a terminal.
 8. **Deterministic.** Same input and arguments, same output, byte for byte.
@@ -33,14 +33,14 @@ Every tool follows these. If a tool breaks one, it gets fixed before it merges.
 
 ## Catalogue
 
-Every tool is listed in [`CATALOGUE.md`](CATALOGUE.md), one line each. It's a separate file so an agent can see what's there without spending tokens on the rest of this README.
+Every command starts with `shard-`, so it won't clash with something already on your system. Every tool is listed in [`CATALOGUE.md`](CATALOGUE.md), one line each. It's a separate file so an agent can see what's there without spending tokens on the rest of this README.
 
 ## Using a tool
 
 Install one tool:
 
 ```sh
-cargo install --locked --git https://github.com/tinolaomahei/shards jpick
+cargo install --locked --git https://github.com/tinolaomahei/shards shard-jpick
 ```
 
 Or install them all, along with the `new-shard` skill for Claude Code:
@@ -72,7 +72,7 @@ If you'd rather do it by hand, [`AGENTS.md`](AGENTS.md) has the same steps.
 shards/
 ├── CATALOGUE.md           every tool, one line each
 ├── tools/
-│   └── jpick/
+│   └── shard-jpick/
 │       ├── TOOL.md        the contract, read this first
 │       ├── Cargo.toml
 │       ├── src/main.rs

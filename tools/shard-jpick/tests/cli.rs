@@ -2,20 +2,20 @@ use std::io::Write;
 use std::process::{Command, Output, Stdio};
 
 fn run(args: &[&str], input: &str) -> Output {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_jpick"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_shard-jpick"))
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .expect("spawn jpick");
+        .expect("spawn shard-jpick");
     child
         .stdin
         .take()
         .expect("stdin")
         .write_all(input.as_bytes())
         .expect("write stdin");
-    child.wait_with_output().expect("wait for jpick")
+    child.wait_with_output().expect("wait for shard-jpick")
 }
 
 fn stdout(o: &Output) -> String {
@@ -84,7 +84,7 @@ fn usage_errors_exit_2() {
     assert_eq!(run(&["-r", "a,b"], "").status.code(), Some(2));
     assert_eq!(run(&["a", "b"], "").status.code(), Some(2));
     let err = stderr(&run(&[], ""));
-    assert!(err.contains("\"tool\":\"jpick\""), "{err}");
+    assert!(err.contains("\"tool\":\"shard-jpick\""), "{err}");
     assert!(err.contains("\"error\":\"usage\""), "{err}");
 }
 
@@ -92,5 +92,5 @@ fn usage_errors_exit_2() {
 fn help_goes_to_stdout() {
     let o = run(&["--help"], "");
     assert_eq!(o.status.code(), Some(0));
-    assert!(stdout(&o).starts_with("jpick:"));
+    assert!(stdout(&o).starts_with("shard-jpick:"));
 }

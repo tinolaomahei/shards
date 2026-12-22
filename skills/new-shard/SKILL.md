@@ -30,7 +30,7 @@ Read `CATALOGUE.md`. Only open `tools/<name>/TOOL.md` for tools that look close.
 
 Write down, in a few lines:
 
-- **Name.** Short, lowercase, no prefix, easy to type. Don't reuse a well-known command name (`jq`, `sort`, `cut`, `grep`).
+- **Name.** `shard-` plus a short lowercase word, like `shard-swap`. The prefix keeps it clear of other programs on the `PATH`. The folder, the package and the command all use the full name, and so does every `<name>` below. If the person gives a name without the prefix, add it.
 - **The one job**, in one sentence with no "and".
 - **Input**, **output**, **arguments**, and what counts as **bad input**.
 
@@ -39,10 +39,10 @@ If the description leaves any of those genuinely open, ask the person once, with
 ## 4. Build it
 
 1. `git -C <clone> worktree add -b tool/<name> .worktrees/<name> origin/main`, then do everything below from `<clone>/.worktrees/<name>`.
-2. Use `tools/jpick` as the template. Copy its layout: `Cargo.toml`, `src/main.rs`, `tests/cli.rs`, `TOOL.md`. Replace every bit of content, keep the structure.
-3. **Write `TOOL.md` first.** It's the contract. Keep jpick's headings in the same order: `## Use it when`, `## Not for`, `## Input`, `## Output`, `## Arguments`, `## Exit codes`, `## Examples`, `## Pairs with`. The examples must be real commands with their real output.
+2. Use `tools/shard-jpick` as the template. Copy its layout: `Cargo.toml`, `src/main.rs`, `tests/cli.rs`, `TOOL.md`. Replace every bit of content, keep the structure.
+3. **Write `TOOL.md` first.** It's the contract. Keep shard-jpick's headings in the same order: `## Use it when`, `## Not for`, `## Input`, `## Output`, `## Arguments`, `## Exit codes`, `## Examples`, `## Pairs with`. The examples must be real commands with their real output.
 4. **Write `tests/cli.rs` next**, from the contract. Cover every example in `TOOL.md`, every flag, the bad-input path (exit 1, JSON error on stderr, with the line number where it makes sense) and usage errors (exit 2).
-5. **Then `src/main.rs`.** Keep jpick's conventions:
+5. **Then `src/main.rs`.** Keep shard-jpick's conventions:
    - `NAME` and `HELP` consts. `--help` prints `HELP` to stdout and exits 0. `HELP` is the short form of `TOOL.md` and must agree with it.
    - Errors go through a `fail(code, kind, message, line)` helper that writes one JSON object to stderr.
    - Read with a locked, buffered stdin a line at a time. Write through a `BufWriter` on a locked stdout.

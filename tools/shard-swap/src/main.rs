@@ -1,4 +1,4 @@
-//! swap: make exact text replacements across files.
+//! shard-swap: make exact text replacements across files.
 //!
 //! The contract lives in TOOL.md. Keep HELP below in step with it.
 
@@ -9,11 +9,11 @@ use std::io::{self, BufRead, BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const NAME: &str = "swap";
+const NAME: &str = "shard-swap";
 
-const HELP: &str = r#"swap: make exact text replacements across files.
+const HELP: &str = r#"shard-swap: make exact text replacements across files.
 
-usage:  swap [-n]
+usage:  shard-swap [-n]
 
 input:  JSON Lines on stdin, one edit per line:
           {"file":"a.txt","old":"exact text","new":"other text","count":1}
@@ -31,7 +31,7 @@ exit:   0 ok, 1 bad edit or file problem (stderr has a JSON error with the input
         line), 2 bad usage.
 
 example:
-  echo '{"file":"notes.md","old":"port 80","new":"port 8080"}' | swap
+  echo '{"file":"notes.md","old":"port 80","new":"port 8080"}' | shard-swap
   {"file":"notes.md","edits":1,"replacements":1}
 "#;
 
@@ -91,7 +91,7 @@ fn main() -> ExitCode {
             Some("-n" | "--dry-run") => dry_run = true,
             _ => {
                 let message = format!(
-                    "unexpected argument {}, edits go on stdin, see swap --help",
+                    "unexpected argument {}, edits go on stdin, see shard-swap --help",
                     arg.to_string_lossy()
                 );
                 return fail(2, "usage", &message, None, None);

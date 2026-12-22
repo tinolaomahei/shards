@@ -1,4 +1,4 @@
-# jpick
+# shard-jpick
 
 Keep only the named fields from each JSON Lines record.
 
@@ -11,7 +11,7 @@ Keep only the named fields from each JSON Lines record.
 ## Not for
 
 - Filtering records by value. That's a different job and belongs in its own tool.
-- A single big JSON document (one array or object spread over many lines). jpick reads one value per line.
+- A single big JSON document (one array or object spread over many lines). shard-jpick reads one value per line.
 
 ## Input
 
@@ -41,20 +41,20 @@ Keys that contain a `.` or `,` can't be addressed yet.
 | Code | Meaning | stderr |
 | --- | --- | --- |
 | 0 | Done. Also when the reader downstream closes early (`\| head`). | empty |
-| 1 | Bad input. Records before the bad line have already been written. | `{"tool":"jpick","error":"invalid_json","message":"...","line":2}` |
-| 2 | Bad usage. Nothing read. | `{"tool":"jpick","error":"usage","message":"..."}` |
+| 1 | Bad input. Records before the bad line have already been written. | `{"tool":"shard-jpick","error":"invalid_json","message":"...","line":2}` |
+| 2 | Bad usage. Nothing read. | `{"tool":"shard-jpick","error":"usage","message":"..."}` |
 
 ## Examples
 
 ```sh
-$ echo '{"id":1,"user":{"name":"ana"},"x":true}' | jpick id,user.name
+$ echo '{"id":1,"user":{"name":"ana"},"x":true}' | shard-jpick id,user.name
 {"id":1,"user.name":"ana"}
 
-$ printf '{"tags":["a","b"]}\n{"tags":[]}\n' | jpick tags.0
+$ printf '{"tags":["a","b"]}\n{"tags":[]}\n' | shard-jpick tags.0
 {"tags.0":"a"}
 {"tags.0":null}
 
-$ printf '{"level":"warn"}\n{"level":"info"}\n' | jpick -r level
+$ printf '{"level":"warn"}\n{"level":"info"}\n' | shard-jpick -r level
 warn
 info
 ```

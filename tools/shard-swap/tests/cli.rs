@@ -20,17 +20,17 @@ fn get(dir: &Path, name: &str) -> Vec<u8> {
 }
 
 fn run(dir: &Path, args: &[&str], input: impl AsRef<[u8]>) -> Output {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_swap"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_shard-swap"))
         .args(args)
         .current_dir(dir)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .expect("spawn swap");
+        .expect("spawn shard-swap");
     // A usage error exits without reading stdin, so this write is allowed to fail.
     let _ = child.stdin.take().expect("stdin").write_all(input.as_ref());
-    child.wait_with_output().expect("wait for swap")
+    child.wait_with_output().expect("wait for shard-swap")
 }
 
 fn stdout(o: &Output) -> String {
@@ -54,7 +54,7 @@ fn assert_fails(o: &Output, kind: &str, line: usize) {
     assert_eq!(stdout(o), "");
     let err = stderr(o);
     assert_eq!(err.lines().count(), 1, "{err}");
-    assert!(err.contains("\"tool\":\"swap\""), "{err}");
+    assert!(err.contains("\"tool\":\"shard-swap\""), "{err}");
     assert!(err.contains(&format!("\"error\":\"{kind}\"")), "{err}");
     assert!(err.contains(&format!("\"line\":{line}")), "{err}");
 }
@@ -120,7 +120,7 @@ fn example_no_match_names_the_edit() {
     assert_eq!(o.status.code(), Some(1));
     assert_eq!(
         stderr(&o),
-        "{\"tool\":\"swap\",\"error\":\"no_match\",\"message\":\"old text not found in notes.md\",\"line\":1,\"file\":\"notes.md\"}\n"
+        "{\"tool\":\"shard-swap\",\"error\":\"no_match\",\"message\":\"old text not found in notes.md\",\"line\":1,\"file\":\"notes.md\"}\n"
     );
 }
 
@@ -350,7 +350,7 @@ fn usage_errors_exit_2() {
         assert_eq!(o.status.code(), Some(2));
         assert_eq!(stdout(&o), "");
         let err = stderr(&o);
-        assert!(err.contains("\"tool\":\"swap\""), "{err}");
+        assert!(err.contains("\"tool\":\"shard-swap\""), "{err}");
         assert!(err.contains("\"error\":\"usage\""), "{err}");
     }
 }
@@ -360,6 +360,6 @@ fn help_goes_to_stdout() {
     for flag in ["-h", "--help"] {
         let o = run(&dir(&format!("help{flag}")), &[flag], "");
         assert_eq!(o.status.code(), Some(0));
-        assert!(stdout(&o).starts_with("swap:"));
+        assert!(stdout(&o).starts_with("shard-swap:"));
     }
 }
