@@ -19,7 +19,7 @@ Never clone or build a shard inside the project you were working in.
 
 ## 2. Check it doesn't exist already
 
-Read the catalogue table in `README.md` and skim `tools/*/TOOL.md`.
+Read `CATALOGUE.md`. Only open `tools/<name>/TOOL.md` for tools that look close.
 
 - If a tool already does the job, or a pipe of existing tools does, tell the person and stop. Show them the command.
 - If an existing tool nearly does it, a new flag is fine only when the tool still has one job. Otherwise it's a new tool.
@@ -49,7 +49,7 @@ If the description leaves any of those genuinely open, ask the person once, with
    - No colour, no prompts, no TTY checks, no network unless it's the job, no async runtime.
    - std first. Add a crate only when it saves getting something hard wrong, and say why in the PR.
 6. In `Cargo.toml`, use `edition.workspace = true`, `license.workspace = true` and `repository.workspace = true`, and set `description` to the one-sentence job.
-7. Add a row to the catalogue table in `README.md`, keeping it alphabetical: ``| [`<name>`](tools/<name>) | <the one job> | <in> → <out> |``.
+7. Add one line to `CATALOGUE.md`, keeping it alphabetical: ``- `<name>`: <the one job>. <in> → <out>``. Agents read this file from every project, so keep the line short and put nothing else in there.
 
 ## 5. Check it
 
@@ -89,7 +89,7 @@ Commit with `Add <name>: <the one job>`, push, and open the PR with `gh pr creat
 - [x] Tests cover every example, flag, bad input and usage error
 - [x] fmt, clippy, tests and check-tools.sh pass
 - [x] Checked against the core principles
-- [x] Added to the README catalogue
+- [x] Added to `CATALOGUE.md`
 ````
 
 Wait for CI. If it fails, read the logs, fix it and push again.

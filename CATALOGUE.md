@@ -1,0 +1,1 @@
+- `jpick`: keeps only the named fields from each JSON Lines record. JSON Lines → JSON Lines or lines

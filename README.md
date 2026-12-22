@@ -33,9 +33,7 @@ Every tool follows these. If a tool breaks one, it gets fixed before it merges.
 
 ## Catalogue
 
-| Tool | What it does | In → out |
-| --- | --- | --- |
-| [`jpick`](tools/jpick) | Keeps only the named fields from each JSON Lines record | JSON Lines → JSON Lines or lines |
+Every tool is listed in [`CATALOGUE.md`](CATALOGUE.md), one line each. It's a separate file so an agent can see what's there without spending tokens on the rest of this README.
 
 ## Using a tool
 
@@ -54,7 +52,7 @@ bash scripts/install.sh
 
 Running `scripts/install.sh` again pulls `main` and updates everything. It also saves where the clone is in your global git config as `shards.path`, so agents in other projects can find it.
 
-If you're an agent, read `tools/<name>/TOOL.md` or run `<name> --help` before using a tool. Everything you need is there.
+If you're an agent, find the tool in `CATALOGUE.md`, then run `<name> --help` or read `tools/<name>/TOOL.md` before using it. Everything you need is there.
 
 ## Adding a tool
 
@@ -72,6 +70,7 @@ If you'd rather do it by hand, [`AGENTS.md`](AGENTS.md) has the same steps.
 
 ```
 shards/
+├── CATALOGUE.md           every tool, one line each
 ├── tools/
 │   └── jpick/
 │       ├── TOOL.md        the contract, read this first

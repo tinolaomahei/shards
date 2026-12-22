@@ -26,7 +26,7 @@ for dir in tools/*/; do
     problem "missing TOOL.md"
   fi
 
-  grep -qF "[\`$name\`](tools/$name)" README.md || problem "not listed in the README catalogue"
+  grep -q "^- \`$name\`: " CATALOGUE.md || problem "not listed in CATALOGUE.md"
 done
 
 if [[ $status -eq 0 ]]; then
