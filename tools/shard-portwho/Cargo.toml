@@ -1,0 +1,10 @@
+[package]
+name = "shard-portwho"
+version = "0.1.0"
+description = "Show which program is using a port."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

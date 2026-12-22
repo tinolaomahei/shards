@@ -5,6 +5,7 @@
 - `shard-lockls`: lists the resolved packages in a package-lock.json or pnpm-lock.yaml. a lockfile → one JSON Lines record per name and version
 - `shard-pagerun`: runs JavaScript in an open browser or Electron window. a script → its value as JSON
 - `shard-peek`: prints chosen line ranges from several files. `file:10-40` specs → numbered lines or JSON Lines
+- `shard-portwho`: shows which program is using a port. ports → one JSON Lines record per listener, or one saying it's free
 - `shard-quiet`: runs a command and shows only what matters from its output. a command → one JSON record, full log on disk
 - `shard-repos`: shows the state of several git repos, one line each. folders → one JSON Lines record per repo
 - `shard-swap`: makes exact text replacements across files, all or nothing. JSON Lines edits → changed files, one JSON Lines record each
