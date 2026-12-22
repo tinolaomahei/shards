@@ -5,7 +5,7 @@ description: Build a new tool for the shards catalogue (small, fast, single-purp
 
 # new-shard
 
-You're adding one tool to shards. A shard does one job, reads stdin, writes stdout, talks JSON Lines when the data is structured, and is understood from its folder alone. The core principles in the repo's `README.md` are the rules. Read them before you start and check your tool against them before you open the PR.
+You're adding one or more tools to shards. A shard does one job, reads stdin, writes stdout, talks JSON Lines when the data is structured, and is understood from its folder alone. The core principles in the repo's `README.md` are the rules. Read them before you start and check your tool against them before you open the PR.
 
 ## 1. Get the repo
 
@@ -16,6 +16,8 @@ Work in your own worktree, so the main clone stays on `main` and two tools can b
 3. Bring it up to date: `git -C <clone> pull --ff-only`.
 
 Never clone or build a shard inside the project you were working in.
+
+**Several tools at once** go in one branch and one PR, not a PR each. Name the branch `tools/<short-name>` and the worktree `.worktrees/<short-name>`, use those wherever this skill says `tool/<name>` and `.worktrees/<name>`, and do steps 2 to 5 for each tool with one commit per tool. Then open a single PR with a section per tool.
 
 ## 2. Check it doesn't exist already
 
@@ -68,7 +70,7 @@ Last, go through the twelve core principles one by one against your tool.
 
 ## 6. Open the PR
 
-Commit with `Add <name>: <the one job>`, push, and open the PR with `gh pr create`. Body:
+Commit with `Add <name>: <the one job>`, push, and open the PR with `gh pr create`. For several tools, title it `Add <name>, <name> and <name>`, repeat everything above the checklist for each tool, and put one checklist at the end. Body:
 
 ````markdown
 ## <name>

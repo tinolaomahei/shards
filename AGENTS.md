@@ -16,4 +16,4 @@ cargo test --workspace
 bash scripts/check-tools.sh
 ```
 
-One tool per PR. Don't change other tools in the same PR unless the change is needed to keep the whole catalogue consistent, and say so in the description if it is.
+A PR can add as many tools as you like. Give each one its own commit and its own section in the description, so it's easy to review. Don't change tools that are already here unless the change is needed to keep the whole catalogue consistent, and say so in the description if it is.
