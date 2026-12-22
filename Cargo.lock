@@ -119,6 +119,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "shard-jfind"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "shard-jpick"
 version = "0.1.0"
 dependencies = [

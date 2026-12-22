@@ -1,4 +1,5 @@
 - `shard-holdfor`: waits until a URL, a port or a line in a file is ready. a condition → one JSON record
+- `shard-jfind`: finds a key anywhere in nested JSON. JSON or JSON Lines → one JSON Lines record per match, with its path
 - `shard-jpick`: keeps only the named fields from each JSON Lines record. JSON Lines → JSON Lines or lines
 - `shard-pagerun`: runs JavaScript in an open browser or Electron window. a script → its value as JSON
 - `shard-peek`: prints chosen line ranges from several files. `file:10-40` specs → numbered lines or JSON Lines
