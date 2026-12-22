@@ -1,1 +1,2 @@
 - `jpick`: keeps only the named fields from each JSON Lines record. JSON Lines → JSON Lines or lines
+- `swap`: makes exact text replacements across files, all or nothing. JSON Lines edits → changed files, one JSON Lines record each
