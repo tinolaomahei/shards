@@ -92,7 +92,8 @@ Commit with `Add <name>: <the one job>`, push, and open the PR with `gh pr creat
 - [x] Added to the README catalogue
 ````
 
-Wait for CI. If it fails, read the logs, fix it and push again. 
+Wait for CI. If it fails, read the logs, fix it and push again.
+
 ## 7. Merge and install
 
 Check who you're working for:
