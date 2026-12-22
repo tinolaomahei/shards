@@ -1,0 +1,10 @@
+[package]
+name = "shard-envpeek"
+version = "0.1.0"
+description = "Read .env settings with secret values hidden."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
