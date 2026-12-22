@@ -1,0 +1,10 @@
+[package]
+name = "shard-repos"
+version = "0.1.0"
+description = "Show the state of several git repos, one line each."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

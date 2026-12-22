@@ -154,6 +154,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "shard-repos"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "shard-swap"
 version = "0.1.0"
 dependencies = [

@@ -4,4 +4,5 @@
 - `shard-pagerun`: runs JavaScript in an open browser or Electron window. a script → its value as JSON
 - `shard-peek`: prints chosen line ranges from several files. `file:10-40` specs → numbered lines or JSON Lines
 - `shard-quiet`: runs a command and shows only what matters from its output. a command → one JSON record, full log on disk
+- `shard-repos`: shows the state of several git repos, one line each. folders → one JSON Lines record per repo
 - `shard-swap`: makes exact text replacements across files, all or nothing. JSON Lines edits → changed files, one JSON Lines record each
