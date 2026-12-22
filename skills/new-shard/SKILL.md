@@ -92,16 +92,25 @@ Commit with `Add <name>: <the one job>`, push, and open the PR with `gh pr creat
 - [x] Added to the README catalogue
 ````
 
-Wait for CI. If it fails, read the logs, fix it and push again. Then give the person the PR link and the one-line example.
+Wait for CI. If it fails, read the logs, fix it and push again. 
+## 7. Merge and install
 
-## 7. After it's merged
-
-Merging is the person's call. A merged tool isn't on the `PATH` until it's installed, so once they say it's merged (or ask you to merge it):
+Check who you're working for:
 
 ```sh
+gh repo view tinolaomahei/shards --json viewerPermission --jq .viewerPermission
+```
+
+**`ADMIN` (the owner).** Asking for the shard is the approval, so don't stop to ask again. Once every CI check passes, merge and install it:
+
+```sh
+gh pr merge <number> --repo tinolaomahei/shards --squash
 bash <clone>/scripts/install.sh
 git -C <clone> worktree remove .worktrees/<name>
 git -C <clone> branch -D tool/<name>
+git -C <clone> push origin --delete tool/<name>
 ```
 
-Check the PR really is merged before you delete the branch. Then run `<name> --help` to confirm it's installed.
+Check the PR really is merged before you delete the branch. Never merge with a check failing or still running. Run `<name> --help` to confirm it's installed, then give the person the PR link and the one-line example.
+
+**Anything else (a contributor).** Don't merge. Give the person the PR link and the one-line example, and tell them the owner reviews it from there.
