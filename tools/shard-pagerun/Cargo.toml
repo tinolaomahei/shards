@@ -1,0 +1,10 @@
+[package]
+name = "shard-pagerun"
+version = "0.1.0"
+description = "Run JavaScript in an open browser or Electron window."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

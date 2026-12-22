@@ -39,9 +39,9 @@ If the description leaves any of those genuinely open, ask the person once, with
 ## 4. Build it
 
 1. `git -C <clone> worktree add -b tool/<name> .worktrees/<name> origin/main`, then do everything below from `<clone>/.worktrees/<name>`.
-2. Use `tools/shard-jpick` as the template. Copy its layout: `Cargo.toml`, `src/main.rs`, `tests/cli.rs`, `TOOL.md`. Replace every bit of content, keep the structure.
+2. Use `tools/shard-jpick` as the template. Copy its layout: `Cargo.toml`, `src/main.rs`, `tests/<name>-tests.rs`, `TOOL.md`. Replace every bit of content, keep the structure.
 3. **Write `TOOL.md` first.** It's the contract. Keep shard-jpick's headings in the same order: `## Use it when`, `## Not for`, `## Input`, `## Output`, `## Arguments`, `## Exit codes`, `## Examples`, `## Pairs with`. The examples must be real commands with their real output.
-4. **Write `tests/cli.rs` next**, from the contract. Cover every example in `TOOL.md`, every flag, the bad-input path (exit 1, JSON error on stderr, with the line number where it makes sense) and usage errors (exit 2).
+4. **Write `tests/<name>-tests.rs` next**, from the contract. The file name becomes the test program's name, so it has to say which tool it belongs to. Tests must never make the system ask the person for permission: listen only on `127.0.0.1` or `::1`, never on every address, and need no admin rights. If something can only be tested another way, run that test only when `GITHUB_ACTIONS` is set. Cover every example in `TOOL.md`, every flag, the bad-input path (exit 1, JSON error on stderr, with the line number where it makes sense) and usage errors (exit 2).
 5. **Then `src/main.rs`.** Keep shard-jpick's conventions:
    - `NAME` and `HELP` consts. `--help` prints `HELP` to stdout and exits 0. `HELP` is the short form of `TOOL.md` and must agree with it.
    - Errors go through a `fail(code, kind, message, line)` helper that writes one JSON object to stderr.

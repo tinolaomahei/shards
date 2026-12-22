@@ -76,7 +76,7 @@ shards/
 │       ├── TOOL.md        the contract, read this first
 │       ├── Cargo.toml
 │       ├── src/main.rs
-│       └── tests/cli.rs
+│       └── tests/shard-jpick-tests.rs
 ├── skills/new-shard/      the skill that adds a tool
 ├── scripts/check-tools.sh checks each tool folder is complete
 ├── scripts/install.sh     installs or updates every tool and the skill

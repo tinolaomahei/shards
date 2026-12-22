@@ -16,7 +16,10 @@ for dir in tools/*/; do
   [[ "$name" =~ ^shard-[a-z0-9]+(-[a-z0-9]+)*$ ]] || problem "name must be shard- and then lowercase letters, digits and dashes"
   [[ -f "$dir/Cargo.toml" ]] || problem "missing Cargo.toml"
   [[ -f "$dir/src/main.rs" ]] || problem "missing src/main.rs"
-  [[ -d "$dir/tests" ]] || problem "missing tests/"
+  [[ -f "$dir/tests/$name-tests.rs" ]] || problem "missing tests/$name-tests.rs"
+  for test in "$dir"/tests/*.rs; do
+    [[ "$(basename "$test")" == "$name"-* ]] || problem "$(basename "$test") must start with $name-, so people can tell what the test program is"
+  done
   grep -qxF "name = \"$name\"" "$dir/Cargo.toml" || problem "Cargo.toml package name must be \"$name\""
 
   if [[ -f "$dir/TOOL.md" ]]; then
