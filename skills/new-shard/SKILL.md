@@ -9,8 +9,13 @@ You're adding one tool to shards. A shard does one job, reads stdin, writes stdo
 
 ## 1. Get the repo
 
-- If you're already in a clone, `git checkout main && git pull`.
-- Otherwise `gh repo clone tinolaomahei/shards`. If you can't push to it, `gh repo fork tinolaomahei/shards --clone` instead.
+Work in your own worktree, so the main clone stays on `main` and two tools can be built at once.
+
+1. Find the clone: `git config --global shards.path`.
+2. If that prints nothing, clone it somewhere outside the project you're in with `gh repo clone tinolaomahei/shards`. If you can't push to it, `gh repo fork tinolaomahei/shards --clone` instead. Then run `git config --global shards.path <absolute path to the clone>`.
+3. Bring it up to date: `git -C <clone> pull --ff-only`.
+
+Never clone or build a shard inside the project you were working in.
 
 ## 2. Check it doesn't exist already
 
@@ -31,7 +36,7 @@ If the description leaves any of those genuinely open, ask the person once, with
 
 ## 4. Build it
 
-1. `git checkout -b tool/<name>`
+1. `git -C <clone> worktree add -b tool/<name> .worktrees/<name> origin/main`, then do everything below from `<clone>/.worktrees/<name>`.
 2. Use `tools/jpick` as the template. Copy its layout: `Cargo.toml`, `src/main.rs`, `tests/cli.rs`, `TOOL.md`. Replace every bit of content, keep the structure.
 3. **Write `TOOL.md` first.** It's the contract. Keep jpick's headings in the same order: `## Use it when`, `## Not for`, `## Input`, `## Output`, `## Arguments`, `## Exit codes`, `## Examples`, `## Pairs with`. The examples must be real commands with their real output.
 4. **Write `tests/cli.rs` next**, from the contract. Cover every example in `TOOL.md`, every flag, the bad-input path (exit 1, JSON error on stderr, with the line number where it makes sense) and usage errors (exit 2).
@@ -88,3 +93,15 @@ Commit with `Add <name>: <the one job>`, push, and open the PR with `gh pr creat
 ````
 
 Wait for CI. If it fails, read the logs, fix it and push again. Then give the person the PR link and the one-line example.
+
+## 7. After it's merged
+
+Merging is the person's call. A merged tool isn't on the `PATH` until it's installed, so once they say it's merged (or ask you to merge it):
+
+```sh
+bash <clone>/scripts/install.sh
+git -C <clone> worktree remove .worktrees/<name>
+git -C <clone> branch -D tool/<name>
+```
+
+Check the PR really is merged before you delete the branch. Then run `<name> --help` to confirm it's installed.
